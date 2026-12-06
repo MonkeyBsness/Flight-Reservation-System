@@ -5,18 +5,486 @@
   </ItemGroup>
   <ItemGroup>
     <Page Include="MainWindow.xaml" />
+    <Page Include="AccountBar.xaml">
+      <Filter>Views</Filter>
+    </Page>
+    <Page Include="SearchPanel.xaml">
+      <Filter>Views</Filter>
+    </Page>
+    <Page Include="HomePage.xaml">
+      <Filter>Views</Filter>
+    </Page>
+    <Page Include="ResultsPage.xaml">
+      <Filter>Views</Filter>
+    </Page>
+    <Page Include="CheckoutPage.xaml">
+      <Filter>Views</Filter>
+    </Page>
+    <Page Include="ConfirmationPage.xaml">
+      <Filter>Views</Filter>
+    </Page>
+    <Page Include="MyBookingsPage.xaml">
+      <Filter>Views</Filter>
+    </Page>
+    <Page Include="LoginPage.xaml">
+      <Filter>Views</Filter>
+    </Page>
+    <Page Include="AccountPage.xaml">
+      <Filter>Views</Filter>
+    </Page>
+    <Page Include="SupportPage.xaml">
+      <Filter>Views</Filter>
+    </Page>
+    <Page Include="AgentPage.xaml">
+      <Filter>Views</Filter>
+    </Page>
+    <Page Include="AdminPage.xaml">
+      <Filter>Views</Filter>
+    </Page>
   </ItemGroup>
   <ItemGroup>
     <Midl Include="MainWindow.idl" />
+    <Midl Include="AccountBar.idl">
+      <Filter>Views</Filter>
+    </Midl>
+    <Midl Include="SearchPanel.idl">
+      <Filter>Views</Filter>
+    </Midl>
+    <Midl Include="HomePage.idl">
+      <Filter>Views</Filter>
+    </Midl>
+    <Midl Include="ResultsPage.idl">
+      <Filter>Views</Filter>
+    </Midl>
+    <Midl Include="CheckoutPage.idl">
+      <Filter>Views</Filter>
+    </Midl>
+    <Midl Include="ConfirmationPage.idl">
+      <Filter>Views</Filter>
+    </Midl>
+    <Midl Include="MyBookingsPage.idl">
+      <Filter>Views</Filter>
+    </Midl>
+    <Midl Include="LoginPage.idl">
+      <Filter>Views</Filter>
+    </Midl>
+    <Midl Include="AccountPage.idl">
+      <Filter>Views</Filter>
+    </Midl>
+    <Midl Include="SupportPage.idl">
+      <Filter>Views</Filter>
+    </Midl>
+    <Midl Include="AgentPage.idl">
+      <Filter>Views</Filter>
+    </Midl>
+    <Midl Include="AdminPage.idl">
+      <Filter>Views</Filter>
+    </Midl>
+    <Midl Include="ViewModels.idl">
+      <Filter>ViewModels</Filter>
+    </Midl>
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="pch.cpp" />
     <ClCompile Include="$(GeneratedFilesDir)module.g.cpp" />
     <ClCompile Include="sqlite\sqlite3.c" />
+    <ClCompile Include="AccountBar.xaml.cpp">
+      <Filter>Views</Filter>
+    </ClCompile>
+    <ClCompile Include="SearchPanel.xaml.cpp">
+      <Filter>Views</Filter>
+    </ClCompile>
+    <ClCompile Include="HomePage.xaml.cpp">
+      <Filter>Views</Filter>
+    </ClCompile>
+    <ClCompile Include="ResultsPage.xaml.cpp">
+      <Filter>Views</Filter>
+    </ClCompile>
+    <ClCompile Include="CheckoutPage.xaml.cpp">
+      <Filter>Views</Filter>
+    </ClCompile>
+    <ClCompile Include="ConfirmationPage.xaml.cpp">
+      <Filter>Views</Filter>
+    </ClCompile>
+    <ClCompile Include="MyBookingsPage.xaml.cpp">
+      <Filter>Views</Filter>
+    </ClCompile>
+    <ClCompile Include="LoginPage.xaml.cpp">
+      <Filter>Views</Filter>
+    </ClCompile>
+    <ClCompile Include="AccountPage.xaml.cpp">
+      <Filter>Views</Filter>
+    </ClCompile>
+    <ClCompile Include="SupportPage.xaml.cpp">
+      <Filter>Views</Filter>
+    </ClCompile>
+    <ClCompile Include="AgentPage.xaml.cpp">
+      <Filter>Views</Filter>
+    </ClCompile>
+    <ClCompile Include="AdminPage.xaml.cpp">
+      <Filter>Views</Filter>
+    </ClCompile>
+    <ClCompile Include="Repositories\Sqlite\SqliteSupportRepository.cpp">
+      <Filter>Views</Filter>
+    </ClCompile>
+    <ClCompile Include="Services\SupportService.cpp">
+      <Filter>Views</Filter>
+    </ClCompile>
+    <ClCompile Include="ViewModels\AccountBarViewModel.cpp">
+      <Filter>Views</Filter>
+    </ClCompile>
+    <ClCompile Include="ViewModels\AccountViewModel.cpp">
+      <Filter>Views</Filter>
+    </ClCompile>
+    <ClCompile Include="ViewModels\AdminCatalogViewModel.cpp">
+      <Filter>Views</Filter>
+    </ClCompile>
+    <ClCompile Include="ViewModels\AdminFlightsViewModel.cpp">
+      <Filter>Views</Filter>
+    </ClCompile>
+    <ClCompile Include="ViewModels\AdminUsersViewModel.cpp">
+      <Filter>Views</Filter>
+    </ClCompile>
+    <ClCompile Include="ViewModels\AgentBookingsViewModel.cpp">
+      <Filter>Views</Filter>
+    </ClCompile>
+    <ClCompile Include="ViewModels\AgentCustomersViewModel.cpp">
+      <Filter>Views</Filter>
+    </ClCompile>
+    <ClCompile Include="ViewModels\AgentMessagesViewModel.cpp">
+      <Filter>Views</Filter>
+    </ClCompile>
+    <ClCompile Include="ViewModels\AgentScheduleViewModel.cpp">
+      <Filter>Views</Filter>
+    </ClCompile>
+    <ClCompile Include="ViewModels\BookingItem.cpp">
+      <Filter>Views</Filter>
+    </ClCompile>
+    <ClCompile Include="ViewModels\CheckoutViewModel.cpp">
+      <Filter>Views</Filter>
+    </ClCompile>
+    <ClCompile Include="ViewModels\ConfirmationViewModel.cpp">
+      <Filter>Views</Filter>
+    </ClCompile>
+    <ClCompile Include="ViewModels\FlightItem.cpp">
+      <Filter>Views</Filter>
+    </ClCompile>
+    <ClCompile Include="ViewModels\HomeViewModel.cpp">
+      <Filter>Views</Filter>
+    </ClCompile>
+    <ClCompile Include="ViewModels\LoginViewModel.cpp">
+      <Filter>Views</Filter>
+    </ClCompile>
+    <ClCompile Include="ViewModels\MyBookingsViewModel.cpp">
+      <Filter>Views</Filter>
+    </ClCompile>
+    <ClCompile Include="ViewModels\NavigationService.cpp">
+      <Filter>Views</Filter>
+    </ClCompile>
+    <ClCompile Include="ViewModels\PassengerSlot.cpp">
+      <Filter>Views</Filter>
+    </ClCompile>
+    <ClCompile Include="ViewModels\ResultsViewModel.cpp">
+      <Filter>Views</Filter>
+    </ClCompile>
+    <ClCompile Include="ViewModels\SearchViewModel.cpp">
+      <Filter>Views</Filter>
+    </ClCompile>
+    <ClCompile Include="ViewModels\SupportViewModel.cpp">
+      <Filter>Views</Filter>
+    </ClCompile>
+    <ClCompile Include="ViewModels\UiHelpers.cpp">
+      <Filter>Views</Filter>
+    </ClCompile>
+    <ClCompile Include="Common\AppHost.cpp">
+      <Filter></Filter>
+    </ClCompile>
+    <ClCompile Include="Common\DateTime.cpp">
+      <Filter></Filter>
+    </ClCompile>
+    <ClCompile Include="Common\PasswordHasher.cpp">
+      <Filter></Filter>
+    </ClCompile>
+    <ClCompile Include="Data\DatabaseInitializer.cpp">
+      <Filter></Filter>
+    </ClCompile>
+    <ClCompile Include="Repositories\Sqlite\SqliteAirportRepository.cpp">
+      <Filter></Filter>
+    </ClCompile>
+    <ClCompile Include="Repositories\Sqlite\SqliteCustomerRepository.cpp">
+      <Filter></Filter>
+    </ClCompile>
+    <ClCompile Include="Repositories\Sqlite\SqliteFlightRepository.cpp">
+      <Filter></Filter>
+    </ClCompile>
+    <ClCompile Include="Repositories\Sqlite\SqliteReservationRepository.cpp">
+      <Filter></Filter>
+    </ClCompile>
+    <ClCompile Include="Repositories\Sqlite\SqliteUserRepository.cpp">
+      <Filter></Filter>
+    </ClCompile>
+    <ClCompile Include="Services\AuthenticationService.cpp">
+      <Filter></Filter>
+    </ClCompile>
+    <ClCompile Include="Services\BookingService.cpp">
+      <Filter></Filter>
+    </ClCompile>
+    <ClCompile Include="Services\CustomerService.cpp">
+      <Filter></Filter>
+    </ClCompile>
+    <ClCompile Include="Services\FlightManagementService.cpp">
+      <Filter></Filter>
+    </ClCompile>
+    <ClCompile Include="Services\FlightService.cpp">
+      <Filter></Filter>
+    </ClCompile>
+    <ClCompile Include="Services\PaymentService.cpp">
+      <Filter></Filter>
+    </ClCompile>
+    <ClCompile Include="Services\PromotionService.cpp">
+      <Filter></Filter>
+    </ClCompile>
+    <ClCompile Include="Services\SeatLayoutService.cpp">
+      <Filter></Filter>
+    </ClCompile>
+    <ClCompile Include="Services\UserSession.cpp">
+      <Filter></Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="pch.h" />
     <ClInclude Include="sqlite\sqlite3.h" />
+    <ClInclude Include="AccountBar.xaml.h">
+      <Filter>Views</Filter>
+    </ClInclude>
+    <ClInclude Include="SearchPanel.xaml.h">
+      <Filter>Views</Filter>
+    </ClInclude>
+    <ClInclude Include="HomePage.xaml.h">
+      <Filter>Views</Filter>
+    </ClInclude>
+    <ClInclude Include="ResultsPage.xaml.h">
+      <Filter>Views</Filter>
+    </ClInclude>
+    <ClInclude Include="CheckoutPage.xaml.h">
+      <Filter>Views</Filter>
+    </ClInclude>
+    <ClInclude Include="ConfirmationPage.xaml.h">
+      <Filter>Views</Filter>
+    </ClInclude>
+    <ClInclude Include="MyBookingsPage.xaml.h">
+      <Filter>Views</Filter>
+    </ClInclude>
+    <ClInclude Include="LoginPage.xaml.h">
+      <Filter>Views</Filter>
+    </ClInclude>
+    <ClInclude Include="AccountPage.xaml.h">
+      <Filter>Views</Filter>
+    </ClInclude>
+    <ClInclude Include="SupportPage.xaml.h">
+      <Filter>Views</Filter>
+    </ClInclude>
+    <ClInclude Include="AgentPage.xaml.h">
+      <Filter>Views</Filter>
+    </ClInclude>
+    <ClInclude Include="AdminPage.xaml.h">
+      <Filter>Views</Filter>
+    </ClInclude>
+    <ClInclude Include="Models\SupportMessage.h">
+      <Filter>Views</Filter>
+    </ClInclude>
+    <ClInclude Include="Repositories\ISupportRepository.h">
+      <Filter>Views</Filter>
+    </ClInclude>
+    <ClInclude Include="Services\Headers\SupportService.h">
+      <Filter>Views</Filter>
+    </ClInclude>
+    <ClInclude Include="ViewModels\AccountBarViewModel.h">
+      <Filter>Views</Filter>
+    </ClInclude>
+    <ClInclude Include="ViewModels\AccountViewModel.h">
+      <Filter>Views</Filter>
+    </ClInclude>
+    <ClInclude Include="ViewModels\AdminCatalogViewModel.h">
+      <Filter>Views</Filter>
+    </ClInclude>
+    <ClInclude Include="ViewModels\AdminFlightsViewModel.h">
+      <Filter>Views</Filter>
+    </ClInclude>
+    <ClInclude Include="ViewModels\AdminUsersViewModel.h">
+      <Filter>Views</Filter>
+    </ClInclude>
+    <ClInclude Include="ViewModels\AgentBookingsViewModel.h">
+      <Filter>Views</Filter>
+    </ClInclude>
+    <ClInclude Include="ViewModels\AgentCustomersViewModel.h">
+      <Filter>Views</Filter>
+    </ClInclude>
+    <ClInclude Include="ViewModels\AgentMessagesViewModel.h">
+      <Filter>Views</Filter>
+    </ClInclude>
+    <ClInclude Include="ViewModels\AgentScheduleViewModel.h">
+      <Filter>Views</Filter>
+    </ClInclude>
+    <ClInclude Include="ViewModels\AppState.h">
+      <Filter>Views</Filter>
+    </ClInclude>
+    <ClInclude Include="ViewModels\BindableBase.h">
+      <Filter>Views</Filter>
+    </ClInclude>
+    <ClInclude Include="ViewModels\BookingItem.h">
+      <Filter>Views</Filter>
+    </ClInclude>
+    <ClInclude Include="ViewModels\CheckoutViewModel.h">
+      <Filter>Views</Filter>
+    </ClInclude>
+    <ClInclude Include="ViewModels\ConfirmationViewModel.h">
+      <Filter>Views</Filter>
+    </ClInclude>
+    <ClInclude Include="ViewModels\FlightItem.h">
+      <Filter>Views</Filter>
+    </ClInclude>
+    <ClInclude Include="ViewModels\HomeViewModel.h">
+      <Filter>Views</Filter>
+    </ClInclude>
+    <ClInclude Include="ViewModels\LoginViewModel.h">
+      <Filter>Views</Filter>
+    </ClInclude>
+    <ClInclude Include="ViewModels\MyBookingsViewModel.h">
+      <Filter>Views</Filter>
+    </ClInclude>
+    <ClInclude Include="ViewModels\NavigationService.h">
+      <Filter>Views</Filter>
+    </ClInclude>
+    <ClInclude Include="ViewModels\PassengerSlot.h">
+      <Filter>Views</Filter>
+    </ClInclude>
+    <ClInclude Include="ViewModels\ResultsViewModel.h">
+      <Filter>Views</Filter>
+    </ClInclude>
+    <ClInclude Include="ViewModels\SearchViewModel.h">
+      <Filter>Views</Filter>
+    </ClInclude>
+    <ClInclude Include="ViewModels\SupportViewModel.h">
+      <Filter>Views</Filter>
+    </ClInclude>
+    <ClInclude Include="ViewModels\UiHelpers.h">
+      <Filter>Views</Filter>
+    </ClInclude>
+    <ClInclude Include="Common\AppHost.h">
+      <Filter></Filter>
+    </ClInclude>
+    <ClInclude Include="Common\Clock.h">
+      <Filter></Filter>
+    </ClInclude>
+    <ClInclude Include="Common\DateTime.h">
+      <Filter></Filter>
+    </ClInclude>
+    <ClInclude Include="Common\Errors.h">
+      <Filter></Filter>
+    </ClInclude>
+    <ClInclude Include="Common\PasswordHasher.h">
+      <Filter></Filter>
+    </ClInclude>
+    <ClInclude Include="Common\ServiceContainer.h">
+      <Filter></Filter>
+    </ClInclude>
+    <ClInclude Include="Data\DatabaseInitializer.h">
+      <Filter></Filter>
+    </ClInclude>
+    <ClInclude Include="Data\DatabaseManager.h">
+      <Filter></Filter>
+    </ClInclude>
+    <ClInclude Include="Data\Schema.h">
+      <Filter></Filter>
+    </ClInclude>
+    <ClInclude Include="Models\AircraftType.h">
+      <Filter></Filter>
+    </ClInclude>
+    <ClInclude Include="Models\Airport.h">
+      <Filter></Filter>
+    </ClInclude>
+    <ClInclude Include="Models\Customer.h">
+      <Filter></Filter>
+    </ClInclude>
+    <ClInclude Include="Models\Enums.h">
+      <Filter></Filter>
+    </ClInclude>
+    <ClInclude Include="Models\Flight.h">
+      <Filter></Filter>
+    </ClInclude>
+    <ClInclude Include="Models\Payment.h">
+      <Filter></Filter>
+    </ClInclude>
+    <ClInclude Include="Models\Promotion.h">
+      <Filter></Filter>
+    </ClInclude>
+    <ClInclude Include="Models\Reservation.h">
+      <Filter></Filter>
+    </ClInclude>
+    <ClInclude Include="Models\User.h">
+      <Filter></Filter>
+    </ClInclude>
+    <ClInclude Include="Repositories\IAirportRepository.h">
+      <Filter></Filter>
+    </ClInclude>
+    <ClInclude Include="Repositories\ICustomerRepository.h">
+      <Filter></Filter>
+    </ClInclude>
+    <ClInclude Include="Repositories\IFlightRepository.h">
+      <Filter></Filter>
+    </ClInclude>
+    <ClInclude Include="Repositories\IPaymentRepository.h">
+      <Filter></Filter>
+    </ClInclude>
+    <ClInclude Include="Repositories\IPromotionRepository.h">
+      <Filter></Filter>
+    </ClInclude>
+    <ClInclude Include="Repositories\IReservationRepository.h">
+      <Filter></Filter>
+    </ClInclude>
+    <ClInclude Include="Repositories\IUserRepository.h">
+      <Filter></Filter>
+    </ClInclude>
+    <ClInclude Include="Repositories\Sqlite\SqliteRepositories.h">
+      <Filter></Filter>
+    </ClInclude>
+    <ClInclude Include="Services\Headers\AuthenticationService.h">
+      <Filter></Filter>
+    </ClInclude>
+    <ClInclude Include="Services\Headers\BookingService.h">
+      <Filter></Filter>
+    </ClInclude>
+    <ClInclude Include="Services\Headers\CustomerService.h">
+      <Filter></Filter>
+    </ClInclude>
+    <ClInclude Include="Services\Headers\Dto.h">
+      <Filter></Filter>
+    </ClInclude>
+    <ClInclude Include="Services\Headers\FlightManagementService.h">
+      <Filter></Filter>
+    </ClInclude>
+    <ClInclude Include="Services\Headers\FlightService.h">
+      <Filter></Filter>
+    </ClInclude>
+    <ClInclude Include="Services\Headers\PaymentService.h">
+      <Filter></Filter>
+    </ClInclude>
+    <ClInclude Include="Services\Headers\PricingPolicy.h">
+      <Filter></Filter>
+    </ClInclude>
+    <ClInclude Include="Services\Headers\PromotionService.h">
+      <Filter></Filter>
+    </ClInclude>
+    <ClInclude Include="Services\Headers\SeatLayoutService.h">
+      <Filter></Filter>
+    </ClInclude>
+    <ClInclude Include="Services\Headers\UserSession.h">
+      <Filter></Filter>
+    </ClInclude>
+    <ClInclude Include="Services\Headers\Validation.h">
+      <Filter></Filter>
+    </ClInclude>
   </ItemGroup>
   <ItemGroup>
     <Image Include="Assets\Wide310x150Logo.scale-200.png">
@@ -43,6 +511,15 @@
     <Image Include="Assets\Square44x44Logo.targetsize-48_altform-lightunplated.png" />
   </ItemGroup>
   <ItemGroup>
+    <Filter Include="">
+      <UniqueIdentifier>{df6d49b3-bf3c-5356-b8aa-f3a5d1381bda}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Views">
+      <UniqueIdentifier>{5783ebfc-4e34-5c55-bd52-b4725783e22f}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="ViewModels">
+      <UniqueIdentifier>{5131b81a-7dda-5cfd-b533-1ac6adccca70}</UniqueIdentifier>
+    </Filter>
     <Filter Include="Assets">
       <UniqueIdentifier>{9741363e-79e5-466b-b499-1bea671b84f5}</UniqueIdentifier>
     </Filter>

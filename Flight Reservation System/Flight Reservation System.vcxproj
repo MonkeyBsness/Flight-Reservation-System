@@ -30,7 +30,9 @@
     <DefaultLanguage>zh-CN</DefaultLanguage>
     <MinimumVisualStudioVersion>16.0</MinimumVisualStudioVersion>
     <AppContainerApplication>false</AppContainerApplication>
-    <AppxPackage>true</AppxPackage>
+    <AppxPackage>false</AppxPackage>
+    <WindowsPackageType>None</WindowsPackageType>
+    <WindowsAppSDKSelfContained>true</WindowsAppSDKSelfContained>
     <ApplicationType>Windows Store</ApplicationType>
     <ApplicationTypeRevision>10.0</ApplicationTypeRevision>
     <WindowsTargetPlatformVersion>10.0</WindowsTargetPlatformVersion>
@@ -79,7 +81,7 @@
   </PropertyGroup>
   <PropertyGroup Condition="'$(Configuration)'=='Release'" Label="Configuration">
     <UseDebugLibraries>false</UseDebugLibraries>
-    <WholeProgramOptimization>true</WholeProgramOptimization>
+    <WholeProgramOptimization>false</WholeProgramOptimization>
     <LinkIncremental>false</LinkIncremental>
   </PropertyGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.props" />
@@ -97,7 +99,7 @@
       <WarningLevel>Level4</WarningLevel>
       <LanguageStandard Condition="'$(VisualStudioVersion)' &gt;= '18.0'">stdcpp20</LanguageStandard>
       <LanguageStandard Condition="'$(VisualStudioVersion)' &lt; '18.0'">stdcpp17</LanguageStandard>
-      <AdditionalOptions>%(AdditionalOptions) /bigobj</AdditionalOptions>
+      <AdditionalOptions>%(AdditionalOptions) /bigobj /utf-8</AdditionalOptions>
     </ClCompile>
   </ItemDefinitionGroup>
   <ItemDefinitionGroup Condition="'$(Configuration)'=='Debug'">
@@ -131,10 +133,123 @@
       <DependentUpon>MainWindow.xaml</DependentUpon>
     </ClInclude>
     <ClInclude Include="sqlite\sqlite3.h" />
+    <ClInclude Include="AccountBar.xaml.h">
+      <DependentUpon>AccountBar.xaml</DependentUpon>
+    </ClInclude>
+    <ClInclude Include="SearchPanel.xaml.h">
+      <DependentUpon>SearchPanel.xaml</DependentUpon>
+    </ClInclude>
+    <ClInclude Include="HomePage.xaml.h">
+      <DependentUpon>HomePage.xaml</DependentUpon>
+    </ClInclude>
+    <ClInclude Include="ResultsPage.xaml.h">
+      <DependentUpon>ResultsPage.xaml</DependentUpon>
+    </ClInclude>
+    <ClInclude Include="CheckoutPage.xaml.h">
+      <DependentUpon>CheckoutPage.xaml</DependentUpon>
+    </ClInclude>
+    <ClInclude Include="ConfirmationPage.xaml.h">
+      <DependentUpon>ConfirmationPage.xaml</DependentUpon>
+    </ClInclude>
+    <ClInclude Include="MyBookingsPage.xaml.h">
+      <DependentUpon>MyBookingsPage.xaml</DependentUpon>
+    </ClInclude>
+    <ClInclude Include="LoginPage.xaml.h">
+      <DependentUpon>LoginPage.xaml</DependentUpon>
+    </ClInclude>
+    <ClInclude Include="AccountPage.xaml.h">
+      <DependentUpon>AccountPage.xaml</DependentUpon>
+    </ClInclude>
+    <ClInclude Include="SupportPage.xaml.h">
+      <DependentUpon>SupportPage.xaml</DependentUpon>
+    </ClInclude>
+    <ClInclude Include="AgentPage.xaml.h">
+      <DependentUpon>AgentPage.xaml</DependentUpon>
+    </ClInclude>
+    <ClInclude Include="AdminPage.xaml.h">
+      <DependentUpon>AdminPage.xaml</DependentUpon>
+    </ClInclude>
+    <ClInclude Include="Models\SupportMessage.h" />
+    <ClInclude Include="Repositories\ISupportRepository.h" />
+    <ClInclude Include="Services\Headers\SupportService.h" />
+    <ClInclude Include="ViewModels\AccountBarViewModel.h" />
+    <ClInclude Include="ViewModels\AccountViewModel.h" />
+    <ClInclude Include="ViewModels\AdminCatalogViewModel.h" />
+    <ClInclude Include="ViewModels\AdminFlightsViewModel.h" />
+    <ClInclude Include="ViewModels\AdminUsersViewModel.h" />
+    <ClInclude Include="ViewModels\AgentBookingsViewModel.h" />
+    <ClInclude Include="ViewModels\AgentCustomersViewModel.h" />
+    <ClInclude Include="ViewModels\AgentMessagesViewModel.h" />
+    <ClInclude Include="ViewModels\AgentScheduleViewModel.h" />
+    <ClInclude Include="ViewModels\AppState.h" />
+    <ClInclude Include="ViewModels\BindableBase.h" />
+    <ClInclude Include="ViewModels\BookingItem.h" />
+    <ClInclude Include="ViewModels\CheckoutViewModel.h" />
+    <ClInclude Include="ViewModels\ConfirmationViewModel.h" />
+    <ClInclude Include="ViewModels\FlightItem.h" />
+    <ClInclude Include="ViewModels\HomeViewModel.h" />
+    <ClInclude Include="ViewModels\LoginViewModel.h" />
+    <ClInclude Include="ViewModels\MyBookingsViewModel.h" />
+    <ClInclude Include="ViewModels\NavigationService.h" />
+    <ClInclude Include="ViewModels\PassengerSlot.h" />
+    <ClInclude Include="ViewModels\ResultsViewModel.h" />
+    <ClInclude Include="ViewModels\SearchViewModel.h" />
+    <ClInclude Include="ViewModels\SupportViewModel.h" />
+    <ClInclude Include="ViewModels\UiHelpers.h" />
+    <ClInclude Include="Common\AppHost.h" />
+    <ClInclude Include="Common\Clock.h" />
+    <ClInclude Include="Common\DateTime.h" />
+    <ClInclude Include="Common\Errors.h" />
+    <ClInclude Include="Common\PasswordHasher.h" />
+    <ClInclude Include="Common\ServiceContainer.h" />
+    <ClInclude Include="Data\DatabaseInitializer.h" />
+    <ClInclude Include="Data\DatabaseManager.h" />
+    <ClInclude Include="Data\Schema.h" />
+    <ClInclude Include="Models\AircraftType.h" />
+    <ClInclude Include="Models\Airport.h" />
+    <ClInclude Include="Models\Customer.h" />
+    <ClInclude Include="Models\Enums.h" />
+    <ClInclude Include="Models\Flight.h" />
+    <ClInclude Include="Models\Payment.h" />
+    <ClInclude Include="Models\Promotion.h" />
+    <ClInclude Include="Models\Reservation.h" />
+    <ClInclude Include="Models\User.h" />
+    <ClInclude Include="Repositories\IAirportRepository.h" />
+    <ClInclude Include="Repositories\ICustomerRepository.h" />
+    <ClInclude Include="Repositories\IFlightRepository.h" />
+    <ClInclude Include="Repositories\IPaymentRepository.h" />
+    <ClInclude Include="Repositories\IPromotionRepository.h" />
+    <ClInclude Include="Repositories\IReservationRepository.h" />
+    <ClInclude Include="Repositories\IUserRepository.h" />
+    <ClInclude Include="Repositories\Sqlite\SqliteRepositories.h" />
+    <ClInclude Include="Services\Headers\AuthenticationService.h" />
+    <ClInclude Include="Services\Headers\BookingService.h" />
+    <ClInclude Include="Services\Headers\CustomerService.h" />
+    <ClInclude Include="Services\Headers\Dto.h" />
+    <ClInclude Include="Services\Headers\FlightManagementService.h" />
+    <ClInclude Include="Services\Headers\FlightService.h" />
+    <ClInclude Include="Services\Headers\PaymentService.h" />
+    <ClInclude Include="Services\Headers\PricingPolicy.h" />
+    <ClInclude Include="Services\Headers\PromotionService.h" />
+    <ClInclude Include="Services\Headers\SeatLayoutService.h" />
+    <ClInclude Include="Services\Headers\UserSession.h" />
+    <ClInclude Include="Services\Headers\Validation.h" />
   </ItemGroup>
   <ItemGroup>
     <ApplicationDefinition Include="App.xaml" />
     <Page Include="MainWindow.xaml" />
+    <Page Include="AccountBar.xaml" />
+    <Page Include="SearchPanel.xaml" />
+    <Page Include="HomePage.xaml" />
+    <Page Include="ResultsPage.xaml" />
+    <Page Include="CheckoutPage.xaml" />
+    <Page Include="ConfirmationPage.xaml" />
+    <Page Include="MyBookingsPage.xaml" />
+    <Page Include="LoginPage.xaml" />
+    <Page Include="AccountPage.xaml" />
+    <Page Include="SupportPage.xaml" />
+    <Page Include="AgentPage.xaml" />
+    <Page Include="AdminPage.xaml" />
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="pch.cpp">
@@ -147,8 +262,87 @@
       <DependentUpon>MainWindow.xaml</DependentUpon>
     </ClCompile>
     <ClCompile Include="$(GeneratedFilesDir)module.g.cpp" />
+    <ClCompile Include="AccountBar.xaml.cpp">
+      <DependentUpon>AccountBar.xaml</DependentUpon>
+    </ClCompile>
+    <ClCompile Include="SearchPanel.xaml.cpp">
+      <DependentUpon>SearchPanel.xaml</DependentUpon>
+    </ClCompile>
+    <ClCompile Include="HomePage.xaml.cpp">
+      <DependentUpon>HomePage.xaml</DependentUpon>
+    </ClCompile>
+    <ClCompile Include="ResultsPage.xaml.cpp">
+      <DependentUpon>ResultsPage.xaml</DependentUpon>
+    </ClCompile>
+    <ClCompile Include="CheckoutPage.xaml.cpp">
+      <DependentUpon>CheckoutPage.xaml</DependentUpon>
+    </ClCompile>
+    <ClCompile Include="ConfirmationPage.xaml.cpp">
+      <DependentUpon>ConfirmationPage.xaml</DependentUpon>
+    </ClCompile>
+    <ClCompile Include="MyBookingsPage.xaml.cpp">
+      <DependentUpon>MyBookingsPage.xaml</DependentUpon>
+    </ClCompile>
+    <ClCompile Include="LoginPage.xaml.cpp">
+      <DependentUpon>LoginPage.xaml</DependentUpon>
+    </ClCompile>
+    <ClCompile Include="AccountPage.xaml.cpp">
+      <DependentUpon>AccountPage.xaml</DependentUpon>
+    </ClCompile>
+    <ClCompile Include="SupportPage.xaml.cpp">
+      <DependentUpon>SupportPage.xaml</DependentUpon>
+    </ClCompile>
+    <ClCompile Include="AgentPage.xaml.cpp">
+      <DependentUpon>AgentPage.xaml</DependentUpon>
+    </ClCompile>
+    <ClCompile Include="AdminPage.xaml.cpp">
+      <DependentUpon>AdminPage.xaml</DependentUpon>
+    </ClCompile>
+    <ClCompile Include="Repositories\Sqlite\SqliteSupportRepository.cpp" />
+    <ClCompile Include="Services\SupportService.cpp" />
+    <ClCompile Include="ViewModels\AccountBarViewModel.cpp" />
+    <ClCompile Include="ViewModels\AccountViewModel.cpp" />
+    <ClCompile Include="ViewModels\AdminCatalogViewModel.cpp" />
+    <ClCompile Include="ViewModels\AdminFlightsViewModel.cpp" />
+    <ClCompile Include="ViewModels\AdminUsersViewModel.cpp" />
+    <ClCompile Include="ViewModels\AgentBookingsViewModel.cpp" />
+    <ClCompile Include="ViewModels\AgentCustomersViewModel.cpp" />
+    <ClCompile Include="ViewModels\AgentMessagesViewModel.cpp" />
+    <ClCompile Include="ViewModels\AgentScheduleViewModel.cpp" />
+    <ClCompile Include="ViewModels\BookingItem.cpp" />
+    <ClCompile Include="ViewModels\CheckoutViewModel.cpp" />
+    <ClCompile Include="ViewModels\ConfirmationViewModel.cpp" />
+    <ClCompile Include="ViewModels\FlightItem.cpp" />
+    <ClCompile Include="ViewModels\HomeViewModel.cpp" />
+    <ClCompile Include="ViewModels\LoginViewModel.cpp" />
+    <ClCompile Include="ViewModels\MyBookingsViewModel.cpp" />
+    <ClCompile Include="ViewModels\NavigationService.cpp" />
+    <ClCompile Include="ViewModels\PassengerSlot.cpp" />
+    <ClCompile Include="ViewModels\ResultsViewModel.cpp" />
+    <ClCompile Include="ViewModels\SearchViewModel.cpp" />
+    <ClCompile Include="ViewModels\SupportViewModel.cpp" />
+    <ClCompile Include="ViewModels\UiHelpers.cpp" />
+    <ClCompile Include="Common\AppHost.cpp" />
+    <ClCompile Include="Common\DateTime.cpp" />
+    <ClCompile Include="Common\PasswordHasher.cpp" />
+    <ClCompile Include="Data\DatabaseInitializer.cpp" />
+    <ClCompile Include="Repositories\Sqlite\SqliteAirportRepository.cpp" />
+    <ClCompile Include="Repositories\Sqlite\SqliteCustomerRepository.cpp" />
+    <ClCompile Include="Repositories\Sqlite\SqliteFlightRepository.cpp" />
+    <ClCompile Include="Repositories\Sqlite\SqliteReservationRepository.cpp" />
+    <ClCompile Include="Repositories\Sqlite\SqliteUserRepository.cpp" />
+    <ClCompile Include="Services\AuthenticationService.cpp" />
+    <ClCompile Include="Services\BookingService.cpp" />
+    <ClCompile Include="Services\CustomerService.cpp" />
+    <ClCompile Include="Services\FlightManagementService.cpp" />
+    <ClCompile Include="Services\FlightService.cpp" />
+    <ClCompile Include="Services\PaymentService.cpp" />
+    <ClCompile Include="Services\PromotionService.cpp" />
+    <ClCompile Include="Services\SeatLayoutService.cpp" />
+    <ClCompile Include="Services\UserSession.cpp" />
     <ClCompile Include="sqlite\sqlite3.c">
-      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">NotUsing</PrecompiledHeader>
+      <PrecompiledHeader>NotUsing</PrecompiledHeader>
+      <WarningLevel>TurnOffAllWarnings</WarningLevel>
     </ClCompile>
   </ItemGroup>
   <ItemGroup>
@@ -156,6 +350,55 @@
       <SubType>Code</SubType>
       <DependentUpon>MainWindow.xaml</DependentUpon>
     </Midl>
+    <Midl Include="AccountBar.idl">
+      <SubType>Code</SubType>
+      <DependentUpon>AccountBar.xaml</DependentUpon>
+    </Midl>
+    <Midl Include="SearchPanel.idl">
+      <SubType>Code</SubType>
+      <DependentUpon>SearchPanel.xaml</DependentUpon>
+    </Midl>
+    <Midl Include="HomePage.idl">
+      <SubType>Code</SubType>
+      <DependentUpon>HomePage.xaml</DependentUpon>
+    </Midl>
+    <Midl Include="ResultsPage.idl">
+      <SubType>Code</SubType>
+      <DependentUpon>ResultsPage.xaml</DependentUpon>
+    </Midl>
+    <Midl Include="CheckoutPage.idl">
+      <SubType>Code</SubType>
+      <DependentUpon>CheckoutPage.xaml</DependentUpon>
+    </Midl>
+    <Midl Include="ConfirmationPage.idl">
+      <SubType>Code</SubType>
+      <DependentUpon>ConfirmationPage.xaml</DependentUpon>
+    </Midl>
+    <Midl Include="MyBookingsPage.idl">
+      <SubType>Code</SubType>
+      <DependentUpon>MyBookingsPage.xaml</DependentUpon>
+    </Midl>
+    <Midl Include="LoginPage.idl">
+      <SubType>Code</SubType>
+      <DependentUpon>LoginPage.xaml</DependentUpon>
+    </Midl>
+    <Midl Include="AccountPage.idl">
+      <SubType>Code</SubType>
+      <DependentUpon>AccountPage.xaml</DependentUpon>
+    </Midl>
+    <Midl Include="SupportPage.idl">
+      <SubType>Code</SubType>
+      <DependentUpon>SupportPage.xaml</DependentUpon>
+    </Midl>
+    <Midl Include="AgentPage.idl">
+      <SubType>Code</SubType>
+      <DependentUpon>AgentPage.xaml</DependentUpon>
+    </Midl>
+    <Midl Include="AdminPage.idl">
+      <SubType>Code</SubType>
+      <DependentUpon>AdminPage.xaml</DependentUpon>
+    </Midl>
+    <Midl Include="ViewModels.idl" />
   </ItemGroup>
   <ItemGroup>
     <Text Include="readme.txt">

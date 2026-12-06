@@ -1,0 +1,11 @@
+import "ViewModels.idl";
+
+namespace Flight_Reservation_System
+{
+    [default_interface]
+    runtimeclass AccountBar : Microsoft.UI.Xaml.Controls.UserControl
+    {
+        AccountBar();
+        AccountBarViewModel ViewModel{ get; };
+    }
+}

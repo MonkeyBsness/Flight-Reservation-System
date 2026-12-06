@@ -1,0 +1,368 @@
+namespace Flight_Reservation_System
+{
+
+    runtimeclass FlightItem : Microsoft.UI.Xaml.Data.INotifyPropertyChanged
+    {
+        FlightItem();
+        String Times { get; };
+        String FlightLine { get; };
+        String RouteLine { get; };
+        String EconomyText { get; };
+        Microsoft.UI.Xaml.Visibility EconomyVisibility { get; };
+        String PremiumText { get; };
+        Microsoft.UI.Xaml.Visibility PremiumVisibility { get; };
+        String BusinessText { get; };
+        Microsoft.UI.Xaml.Visibility BusinessVisibility { get; };
+        String FirstText { get; };
+        Microsoft.UI.Xaml.Visibility FirstVisibility { get; };
+        void SelectEconomy();
+        void SelectPremium();
+        void SelectBusiness();
+        void SelectFirst();
+    }
+
+    runtimeclass PassengerSlot : Microsoft.UI.Xaml.Data.INotifyPropertyChanged
+    {
+        PassengerSlot();
+        String Title { get; };
+        Windows.Foundation.Collections.IObservableVector<Object> Options { get; };
+        Int32 SelectedOption;
+        Microsoft.UI.Xaml.Visibility FormVisibility { get; };
+        String FirstName;
+        String LastName;
+        String Email;
+        String Phone;
+        Windows.Foundation.IReference<Boolean> SaveAsFrequent;
+        Microsoft.UI.Xaml.Visibility SaveVisibility { get; };
+    }
+
+    runtimeclass BookingItem : Microsoft.UI.Xaml.Data.INotifyPropertyChanged
+    {
+        BookingItem();
+        String Header { get; };
+        String FlightLine { get; };
+        String TimeLine { get; };
+        String PassengerLine { get; };
+        String TotalLine { get; };
+        String Message { get; };
+        Microsoft.UI.Xaml.Visibility ActionsVisibility { get; };
+        Microsoft.UI.Xaml.Visibility ConfirmVisibility { get; };
+        void Cancel();
+        void ConfirmCancel();
+        void KeepBooking();
+        void RequestChange();
+    }
+
+    runtimeclass AccountBarViewModel : Microsoft.UI.Xaml.Data.INotifyPropertyChanged
+    {
+        AccountBarViewModel();
+        String UserText { get; };
+        Microsoft.UI.Xaml.Visibility SignedInVisibility { get; };
+        Microsoft.UI.Xaml.Visibility SignedOutVisibility { get; };
+        Microsoft.UI.Xaml.Visibility CustomerVisibility { get; };
+        Microsoft.UI.Xaml.Visibility StaffVisibility { get; };
+        void GoHome();
+        void SignIn();
+        void Register();
+        void SignOut();
+        void OpenAccount();
+        void OpenBookings();
+        void OpenSupport();
+        void OpenConsole();
+    }
+
+    runtimeclass SearchViewModel : Microsoft.UI.Xaml.Data.INotifyPropertyChanged
+    {
+        SearchViewModel();
+        Int32 TripType;
+        Microsoft.UI.Xaml.Visibility ReturnVisibility { get; };
+        String OriginText;
+        String DestinationText;
+        Windows.Foundation.Collections.IObservableVector<Object> OriginSuggestions { get; };
+        Windows.Foundation.Collections.IObservableVector<Object> DestinationSuggestions { get; };
+        Windows.Foundation.IReference<Windows.Foundation.DateTime> DepartDate;
+        Windows.Foundation.IReference<Windows.Foundation.DateTime> ReturnDate;
+        Windows.Foundation.DateTime MinDate { get; };
+        Windows.Foundation.DateTime MaxDate { get; };
+        Int32 PassengerIndex;
+        Windows.Foundation.Collections.IObservableVector<Object> AirlineOptions { get; };
+        Int32 AirlineIndex;
+        String ErrorMessage { get; };
+        void RefreshOriginSuggestions(String text);
+        void RefreshDestinationSuggestions(String text);
+        void ChooseOrigin(String text);
+        void ChooseDestination(String text);
+        void Swap();
+        void Search();
+    }
+
+    runtimeclass HomeViewModel : Microsoft.UI.Xaml.Data.INotifyPropertyChanged
+    {
+        HomeViewModel();
+        String PromotionTitle { get; };
+        String PromotionText { get; };
+        Microsoft.UI.Xaml.Visibility PromotionVisibility { get; };
+        Boolean HasPopup { get; };
+        String PopupTitle { get; };
+        String PopupText { get; };
+    }
+
+    runtimeclass ResultsViewModel : Microsoft.UI.Xaml.Data.INotifyPropertyChanged
+    {
+        ResultsViewModel();
+        String Heading { get; };
+        String SubHeading { get; };
+        String OutboundSummary { get; };
+        Microsoft.UI.Xaml.Visibility OutboundVisibility { get; };
+        Windows.Foundation.Collections.IObservableVector<Object> Flights { get; };
+        Int32 SortIndex;
+        String Message { get; };
+        void ChangeOutbound();
+    }
+
+    runtimeclass CheckoutViewModel : Microsoft.UI.Xaml.Data.INotifyPropertyChanged
+    {
+        CheckoutViewModel();
+        String FlightText { get; };
+        String PriceText { get; };
+        String FrequentHint { get; };
+        Windows.Foundation.Collections.IObservableVector<Object> Passengers { get; };
+        Int32 PaymentMethodIndex;
+        String CardHolder;
+        String CardNumber;
+        String Expiry;
+        String Cvv;
+        String ErrorMessage { get; };
+        Boolean CanConfirm { get; };
+        void Confirm();
+        void BackToResults();
+    }
+
+    runtimeclass ConfirmationViewModel : Microsoft.UI.Xaml.Data.INotifyPropertyChanged
+    {
+        ConfirmationViewModel();
+        String Summary { get; };
+        void ContinueBooking();
+        void ViewBookings();
+    }
+
+    runtimeclass MyBookingsViewModel : Microsoft.UI.Xaml.Data.INotifyPropertyChanged
+    {
+        MyBookingsViewModel();
+        Windows.Foundation.Collections.IObservableVector<Object> Bookings { get; };
+        String Message { get; };
+        void Refresh();
+    }
+
+    runtimeclass LoginViewModel : Microsoft.UI.Xaml.Data.INotifyPropertyChanged
+    {
+        LoginViewModel();
+        String Notice { get; };
+        String Username;
+        String Password;
+        String SignInError { get; };
+        String RegUsername;
+        String RegPassword;
+        String RegConfirm;
+        String FirstName;
+        String LastName;
+        String Email;
+        String Phone;
+        String RegisterError { get; };
+        void SignIn();
+        void CreateAccount();
+    }
+
+    runtimeclass AccountViewModel : Microsoft.UI.Xaml.Data.INotifyPropertyChanged
+    {
+        AccountViewModel();
+        String Username { get; };
+        String FirstName;
+        String LastName;
+        String Email;
+        String Phone;
+        String ProfileMessage { get; };
+        void SaveProfile();
+
+        String CurrentPassword;
+        String NewPassword;
+        String ConfirmPassword;
+        String PasswordMessage { get; };
+        void ChangePassword();
+
+        Windows.Foundation.Collections.IObservableVector<Object> SavedPassengers { get; };
+        Int32 SelectedPassengerIndex;
+        String PassengerFormTitle { get; };
+        String PFirstName;
+        String PLastName;
+        String PEmail;
+        String PPhone;
+        String PassengerMessage { get; };
+        void NewPassenger();
+        void SavePassenger();
+        void DeletePassenger();
+    }
+
+    runtimeclass SupportViewModel : Microsoft.UI.Xaml.Data.INotifyPropertyChanged
+    {
+        SupportViewModel();
+        String MessageText;
+        String Status { get; };
+        Windows.Foundation.Collections.IObservableVector<Object> History { get; };
+        void Send();
+    }
+
+    runtimeclass AgentMessagesViewModel : Microsoft.UI.Xaml.Data.INotifyPropertyChanged
+    {
+        AgentMessagesViewModel();
+        Windows.Foundation.Collections.IObservableVector<Object> Items { get; };
+        Int32 SelectedIndex;
+        Windows.Foundation.IReference<Boolean> ShowAnswered;
+        String Detail { get; };
+        String ReplyText;
+        String Status { get; };
+        void Refresh();
+        void SendReply();
+    }
+
+    runtimeclass AgentBookingsViewModel : Microsoft.UI.Xaml.Data.INotifyPropertyChanged
+    {
+        AgentBookingsViewModel();
+        String Query;
+        Windows.Foundation.Collections.IObservableVector<Object> Results { get; };
+        Int32 SelectedIndex;
+        String Detail { get; };
+        Windows.Foundation.Collections.IObservableVector<Object> PassengerOptions { get; };
+        Int32 PassengerIndex;
+        String NewSeat;
+        Windows.Foundation.IReference<Windows.Foundation.DateTime> NewDate;
+        Windows.Foundation.Collections.IObservableVector<Object> Alternatives { get; };
+        Int32 AlternativeIndex;
+        String Status { get; };
+        void Search();
+        void CancelBooking();
+        void CancelPassenger();
+        void ChangeSeat();
+        void FindFlights();
+        void ChangeFlight();
+    }
+
+    runtimeclass AgentCustomersViewModel : Microsoft.UI.Xaml.Data.INotifyPropertyChanged
+    {
+        AgentCustomersViewModel();
+        String Query;
+        Windows.Foundation.Collections.IObservableVector<Object> Results { get; };
+        Int32 SelectedIndex;
+        String FormTitle { get; };
+        String FirstName;
+        String LastName;
+        String Email;
+        String Phone;
+        String BookingsText { get; };
+        String Status { get; };
+        void Search();
+        void NewCustomer();
+        void Save();
+    }
+
+    runtimeclass AgentScheduleViewModel : Microsoft.UI.Xaml.Data.INotifyPropertyChanged
+    {
+        AgentScheduleViewModel();
+        Windows.Foundation.IReference<Windows.Foundation.DateTime> Date;
+        String AirportFilter;
+        Windows.Foundation.Collections.IObservableVector<Object> Departures { get; };
+        Int32 SelectedIndex;
+        Windows.Foundation.Collections.IObservableVector<Object> Manifest { get; };
+        Windows.Foundation.Collections.IObservableVector<Object> Timetable { get; };
+        String Status { get; };
+        void Load();
+    }
+
+    runtimeclass AdminFlightsViewModel : Microsoft.UI.Xaml.Data.INotifyPropertyChanged
+    {
+        AdminFlightsViewModel();
+        Windows.Foundation.Collections.IObservableVector<Object> Items { get; };
+        Int32 SelectedIndex;
+        Windows.Foundation.Collections.IObservableVector<Object> AirlineOptions { get; };
+        Windows.Foundation.Collections.IObservableVector<Object> AirportOptions { get; };
+        Windows.Foundation.Collections.IObservableVector<Object> AircraftOptions { get; };
+        String FormTitle { get; };
+        String FlightNumber;
+        Int32 AirlineIndex;
+        Int32 FromIndex;
+        Int32 ToIndex;
+        Int32 AircraftIndex;
+        String DepartureTime;
+        String DurationMinutes;
+        String BaseFare;
+        String ValidFrom;
+        String ValidTo;
+        Windows.Foundation.IReference<Boolean> Mon;
+        Windows.Foundation.IReference<Boolean> Tue;
+        Windows.Foundation.IReference<Boolean> Wed;
+        Windows.Foundation.IReference<Boolean> Thu;
+        Windows.Foundation.IReference<Boolean> Fri;
+        Windows.Foundation.IReference<Boolean> Sat;
+        Windows.Foundation.IReference<Boolean> Sun;
+        Windows.Foundation.IReference<Boolean> Active;
+        String CancelDate;
+        String Status { get; };
+        void Refresh();
+        void NewFlight();
+        void SaveFlight();
+        void RemoveFlight();
+        void CancelOnDate();
+    }
+
+    runtimeclass AdminCatalogViewModel : Microsoft.UI.Xaml.Data.INotifyPropertyChanged
+    {
+        AdminCatalogViewModel();
+        Windows.Foundation.Collections.IObservableVector<Object> AirportItems { get; };
+        Int32 AirportIndex;
+        String AirportCode;
+        String AirportName;
+        String AirportCity;
+        String AirportCountry;
+        String AirportUtcOffset;
+        void NewAirport();
+        void SaveAirport();
+        void RemoveAirport();
+
+        Windows.Foundation.Collections.IObservableVector<Object> AirlineItems { get; };
+        Int32 AirlineIndex;
+        String AirlineCode;
+        String AirlineName;
+        void NewAirline();
+        void SaveAirline();
+        void RemoveAirline();
+
+        Windows.Foundation.Collections.IObservableVector<Object> AircraftItems { get; };
+        Int32 AircraftIndex;
+        String AircraftCode;
+        String AircraftName;
+        String AircraftCabins;
+        void NewAircraft();
+        void SaveAircraft();
+        void RemoveAircraft();
+
+        String Status { get; };
+    }
+
+    runtimeclass AdminUsersViewModel : Microsoft.UI.Xaml.Data.INotifyPropertyChanged
+    {
+        AdminUsersViewModel();
+        Windows.Foundation.Collections.IObservableVector<Object> Items { get; };
+        Int32 SelectedIndex;
+        Int32 RoleIndex;
+        String Username;
+        String Password;
+        String FirstName;
+        String LastName;
+        String Email;
+        String Status { get; };
+        void Refresh();
+        void CreateUser();
+        void ApplyRole();
+        void ToggleActive();
+    }
+}

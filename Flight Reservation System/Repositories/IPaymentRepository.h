@@ -1,16 +1,16 @@
 #pragma once
 
 #include "../Models/Payment.h"
+
+#include <cstdint>
 #include <vector>
 
+// Persistence interface for booking payment and refund records.
 class IPaymentRepository
 {
 public:
     virtual ~IPaymentRepository() = default;
 
-    virtual int64_t Add() = 0;
-    virtual std::vector<Payment> Find();
-
-    virtual bool Update() = 0;
-    virtual bool Remove() = 0;
+    virtual int64_t              Add(const Payment& payment) = 0;
+    virtual std::vector<Payment> FindByBooking(int64_t bookingId) = 0;
 };

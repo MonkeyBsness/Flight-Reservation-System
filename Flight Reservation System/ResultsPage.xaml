@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Page
+    x:Class="Flight_Reservation_System.ResultsPage"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:local="using:Flight_Reservation_System"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    mc:Ignorable="d">
+    <ScrollViewer>
+        <StackPanel MaxWidth="1150" Padding="24" Spacing="16">
+            <local:AccountBar />
+            <local:SearchPanel />
+
+            <Border Style="{StaticResource SectionStyle}">
+                <StackPanel Spacing="12">
+                    <Grid ColumnSpacing="12">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="Auto" />
+                        </Grid.ColumnDefinitions>
+                        <StackPanel>
+                            <TextBlock Text="{x:Bind ViewModel.Heading}" Style="{StaticResource SectionHeaderStyle}" />
+                            <TextBlock Text="{x:Bind ViewModel.SubHeading}" Foreground="{ThemeResource TextFillColorSecondaryBrush}" TextWrapping="Wrap" />
+                        </StackPanel>
+                        <ComboBox Grid.Column="1" Header="Sort by" MinWidth="230" VerticalAlignment="Bottom"
+                                  SelectedIndex="{x:Bind ViewModel.SortIndex, Mode=TwoWay}">
+                            <x:String>Departure time (earliest)</x:String>
+                            <x:String>Departure time (latest)</x:String>
+                            <x:String>Price (lowest)</x:String>
+                            <x:String>Price (highest)</x:String>
+                        </ComboBox>
+                    </Grid>
+
+                    <StackPanel Orientation="Horizontal" Spacing="12" Visibility="{x:Bind ViewModel.OutboundVisibility}">
+                        <TextBlock Text="{x:Bind ViewModel.OutboundSummary}" VerticalAlignment="Center" TextWrapping="Wrap" />
+                        <HyperlinkButton Content="Change departing flight" Click="{x:Bind ViewModel.ChangeOutbound}" />
+                    </StackPanel>
+
+                    <TextBlock Text="{x:Bind ViewModel.Message, Mode=OneWay}" TextWrapping="Wrap" />
+
+                    <ItemsControl ItemsSource="{x:Bind ViewModel.Flights}">
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate x:DataType="local:FlightItem">
+                                <Border BorderBrush="{ThemeResource DividerStrokeColorDefaultBrush}" BorderThickness="0,1,0,0" Padding="0,12">
+                                    <Grid ColumnSpacing="16">
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="200" />
+                                            <ColumnDefinition Width="*" />
+                                            <ColumnDefinition Width="Auto" />
+                                        </Grid.ColumnDefinitions>
+                                        <StackPanel VerticalAlignment="Center">
+                                            <TextBlock Text="{x:Bind Times}" Style="{StaticResource BodyStrongTextBlockStyle}" />
+                                            <TextBlock Text="{x:Bind FlightLine}" />
+                                        </StackPanel>
+                                        <TextBlock Grid.Column="1" Text="{x:Bind RouteLine}" VerticalAlignment="Center" TextWrapping="Wrap" />
+                                        <StackPanel Grid.Column="2" Orientation="Horizontal" Spacing="8">
+                                <Button MinWidth="140" Visibility="{x:Bind EconomyVisibility}" Click="{x:Bind SelectEconomy}">
+                                    <TextBlock Text="{x:Bind EconomyText}" TextAlignment="Center" />
+                                </Button>
+                                <Button MinWidth="140" Visibility="{x:Bind PremiumVisibility}" Click="{x:Bind SelectPremium}">
+                                    <TextBlock Text="{x:Bind PremiumText}" TextAlignment="Center" />
+                                </Button>
+                                <Button MinWidth="140" Visibility="{x:Bind BusinessVisibility}" Click="{x:Bind SelectBusiness}">
+                                    <TextBlock Text="{x:Bind BusinessText}" TextAlignment="Center" />
+                                </Button>
+                                <Button MinWidth="140" Visibility="{x:Bind FirstVisibility}" Click="{x:Bind SelectFirst}">
+                                    <TextBlock Text="{x:Bind FirstText}" TextAlignment="Center" />
+                                </Button>
+                                        </StackPanel>
+                                    </Grid>
+                                </Border>
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                </StackPanel>
+            </Border>
+        </StackPanel>
+    </ScrollViewer>
+</Page>

@@ -1,41 +1,43 @@
-// ServiceContainer.h
 #pragma once
 #include <any>
 #include <functional>
 #include <memory>
+#include <mutex>
 #include <stdexcept>
+#include <string>
 #include <typeindex>
 #include <typeinfo>
 #include <unordered_map>
 
+// Lightweight thread-safe dependency injection container (singleton and transient lifetimes).
 class ServiceContainer
 {
 public:
-    // 单例：第一次 Resolve 时创建，之后每次返回同一个实例
     template <typename TService, typename TFactory>
     void RegisterSingleton(TFactory factory)
     {
         Register<TService>(Lifetime::Singleton, std::move(factory));
     }
 
-    // 瞬时：每次 Resolve 都创建一个新实例
     template <typename TService, typename TFactory>
     void RegisterTransient(TFactory factory)
     {
         Register<TService>(Lifetime::Transient, std::move(factory));
     }
 
+    // Returns an instance of TService, constructing it lazily for singletons.
     template <typename TService>
     std::shared_ptr<TService> Resolve()
     {
+        std::lock_guard<std::recursive_mutex> lock(m_mutex);
         auto it = m_entries.find(std::type_index(typeid(TService)));
         if (it == m_entries.end())
-            throw std::runtime_error("服务未注册");
+            throw std::runtime_error(std::string("Service not registered: ") + typeid(TService).name());
 
         Entry& entry = it->second;
         if (entry.lifetime == Lifetime::Singleton)
         {
-            if (!entry.instance.has_value())          // 只在第一次请求时创建
+            if (!entry.instance.has_value())
                 entry.instance = entry.factory(*this);
             return std::any_cast<std::shared_ptr<TService>>(entry.instance);
         }
@@ -48,16 +50,16 @@ private:
     struct Entry
     {
         Lifetime lifetime{};
-        std::function<std::any(ServiceContainer&)> factory;  // 创建对象的方法
-        std::any instance;                                   // 仅 Singleton 使用
+        std::function<std::any(ServiceContainer&)> factory;
+        std::any instance;
     };
 
     template <typename TService, typename TFactory>
     void Register(Lifetime lifetime, TFactory factory)
     {
+        std::lock_guard<std::recursive_mutex> lock(m_mutex);
         Entry entry;
         entry.lifetime = lifetime;
-        // 把具体类型（如 SQLiteFlightRepository）转换成注册时的接口类型（如 IFlightRepository）
         entry.factory = [f = std::move(factory)](ServiceContainer& c) -> std::any {
             std::shared_ptr<TService> obj = f(c);
             return obj;
@@ -66,4 +68,5 @@ private:
     }
 
     std::unordered_map<std::type_index, Entry> m_entries;
+    std::recursive_mutex m_mutex;
 };

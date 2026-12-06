@@ -9,7 +9,5 @@
     mc:Ignorable="d"
     Title="Flight Reservation System">
 
-    <Grid>
-
-    </Grid>
+    <Frame x:Name="RootFrame" />
 </Window>

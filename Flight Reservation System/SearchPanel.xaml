@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="utf-8"?>
+<UserControl
+    x:Class="Flight_Reservation_System.SearchPanel"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:local="using:Flight_Reservation_System"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    mc:Ignorable="d">
+    <Border Style="{StaticResource SectionStyle}">
+        <StackPanel Spacing="12">
+            <TextBlock Text="Search flights" Style="{StaticResource SectionHeaderStyle}" />
+
+            <RadioButtons SelectedIndex="{x:Bind ViewModel.TripType, Mode=TwoWay}" MaxColumns="2">
+                <x:String>One way</x:String>
+                <x:String>Round trip</x:String>
+            </RadioButtons>
+
+            <Grid ColumnSpacing="8">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="Auto" />
+                    <ColumnDefinition Width="*" />
+                </Grid.ColumnDefinitions>
+                <AutoSuggestBox Header="From" PlaceholderText="Departure city or airport"
+                                ItemsSource="{x:Bind ViewModel.OriginSuggestions}"
+                                Text="{x:Bind ViewModel.OriginText, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
+                                UpdateTextOnSelect="False"
+                                GotFocus="Origin_GotFocus" TextChanged="Origin_TextChanged"
+                                SuggestionChosen="Origin_SuggestionChosen" />
+                <Button Grid.Column="1" Content="&#x21C4;" VerticalAlignment="Bottom"
+                        ToolTipService.ToolTip="Swap departure and destination" Click="{x:Bind ViewModel.Swap}" />
+                <AutoSuggestBox Grid.Column="2" Header="To" PlaceholderText="Destination city or airport"
+                                ItemsSource="{x:Bind ViewModel.DestinationSuggestions}"
+                                Text="{x:Bind ViewModel.DestinationText, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
+                                UpdateTextOnSelect="False"
+                                GotFocus="Destination_GotFocus" TextChanged="Destination_TextChanged"
+                                SuggestionChosen="Destination_SuggestionChosen" />
+            </Grid>
+
+            <StackPanel Orientation="Horizontal" Spacing="12">
+                <CalendarDatePicker Header="Depart" PlaceholderText="Select date"
+                                    MinDate="{x:Bind ViewModel.MinDate}" MaxDate="{x:Bind ViewModel.MaxDate}"
+                                    Date="{x:Bind ViewModel.DepartDate, Mode=TwoWay}" />
+                <CalendarDatePicker Header="Return" PlaceholderText="Select date"
+                                    MinDate="{x:Bind ViewModel.MinDate}" MaxDate="{x:Bind ViewModel.MaxDate}"
+                                    Date="{x:Bind ViewModel.ReturnDate, Mode=TwoWay}"
+                                    Visibility="{x:Bind ViewModel.ReturnVisibility, Mode=OneWay}" />
+                <ComboBox Header="Passengers" MinWidth="110" SelectedIndex="{x:Bind ViewModel.PassengerIndex, Mode=TwoWay}">
+                    <x:String>1</x:String>
+                    <x:String>2</x:String>
+                    <x:String>3</x:String>
+                    <x:String>4</x:String>
+                    <x:String>5</x:String>
+                </ComboBox>
+                <ComboBox Header="Airline (optional)" MinWidth="200"
+                          ItemsSource="{x:Bind ViewModel.AirlineOptions}"
+                          SelectedIndex="{x:Bind ViewModel.AirlineIndex, Mode=TwoWay}" />
+                <Button Content="Search flights" Style="{StaticResource AccentButtonStyle}" VerticalAlignment="Bottom"
+                        Click="{x:Bind ViewModel.Search}" />
+            </StackPanel>
+
+            <TextBlock Text="{x:Bind ViewModel.ErrorMessage, Mode=OneWay}" Style="{StaticResource ErrorTextStyle}" />
+        </StackPanel>
+    </Border>
+</UserControl>

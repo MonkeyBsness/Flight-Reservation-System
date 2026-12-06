@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Page
+    x:Class="Flight_Reservation_System.MyBookingsPage"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:local="using:Flight_Reservation_System"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    mc:Ignorable="d">
+    <ScrollViewer>
+        <StackPanel MaxWidth="1150" Padding="24" Spacing="16">
+            <local:AccountBar />
+            <Border Style="{StaticResource SectionStyle}">
+                <StackPanel Spacing="12">
+                    <Grid>
+                        <TextBlock Text="My bookings" Style="{StaticResource SectionHeaderStyle}" />
+                        <Button Content="Refresh" HorizontalAlignment="Right" Click="{x:Bind ViewModel.Refresh}" />
+                    </Grid>
+                    <TextBlock Text="{x:Bind ViewModel.Message, Mode=OneWay}" Style="{StaticResource HintTextStyle}" />
+                    <ItemsControl ItemsSource="{x:Bind ViewModel.Bookings}">
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate x:DataType="local:BookingItem">
+                                <Border BorderBrush="{ThemeResource DividerStrokeColorDefaultBrush}" BorderThickness="0,1,0,0" Padding="0,12">
+                                    <StackPanel Spacing="4">
+                                        <TextBlock Text="{x:Bind Header, Mode=OneWay}" Style="{StaticResource BodyStrongTextBlockStyle}" />
+                                        <TextBlock Text="{x:Bind FlightLine, Mode=OneWay}" />
+                                        <TextBlock Text="{x:Bind TimeLine, Mode=OneWay}" />
+                                        <TextBlock Text="{x:Bind PassengerLine, Mode=OneWay}" TextWrapping="Wrap" />
+                                        <TextBlock Text="{x:Bind TotalLine, Mode=OneWay}" />
+                                        <StackPanel Orientation="Horizontal" Spacing="8" Margin="0,4,0,0" Visibility="{x:Bind ActionsVisibility, Mode=OneWay}">
+                                            <Button Content="Cancel booking" Click="{x:Bind Cancel}" />
+                                            <Button Content="Request a change" Click="{x:Bind RequestChange}" />
+                                        </StackPanel>
+                                        <StackPanel Orientation="Horizontal" Spacing="8" Margin="0,4,0,0" Visibility="{x:Bind ConfirmVisibility, Mode=OneWay}">
+                                            <Button Content="Yes, cancel this booking" Click="{x:Bind ConfirmCancel}" />
+                                            <Button Content="Keep booking" Click="{x:Bind KeepBooking}" />
+                                        </StackPanel>
+                                        <TextBlock Text="{x:Bind Message, Mode=OneWay}" Style="{StaticResource StatusTextStyle}" />
+                                    </StackPanel>
+                                </Border>
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                </StackPanel>
+            </Border>
+        </StackPanel>
+    </ScrollViewer>
+</Page>

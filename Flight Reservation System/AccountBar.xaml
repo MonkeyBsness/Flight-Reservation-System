@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<UserControl
+    x:Class="Flight_Reservation_System.AccountBar"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:local="using:Flight_Reservation_System"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    mc:Ignorable="d">
+    <Border Style="{StaticResource SectionStyle}" Padding="12,8">
+        <Grid ColumnSpacing="12">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="Auto" />
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="Auto" />
+            </Grid.ColumnDefinitions>
+
+            <HyperlinkButton Content="Flight Reservation System" FontWeight="SemiBold" Click="{x:Bind ViewModel.GoHome}" />
+
+            <TextBlock Grid.Column="1" Text="{x:Bind ViewModel.UserText}" VerticalAlignment="Center"
+                       HorizontalAlignment="Right" Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
+
+            <StackPanel Grid.Column="2" Orientation="Horizontal" Spacing="8">
+                <StackPanel Orientation="Horizontal" Spacing="8" Visibility="{x:Bind ViewModel.SignedOutVisibility}">
+                    <Button Content="Sign in" Style="{StaticResource AccentButtonStyle}" Click="{x:Bind ViewModel.SignIn}" />
+                    <Button Content="Register" Click="{x:Bind ViewModel.Register}" />
+                </StackPanel>
+                <StackPanel Orientation="Horizontal" Spacing="8" Visibility="{x:Bind ViewModel.SignedInVisibility}">
+                    <Button Content="Console" Visibility="{x:Bind ViewModel.StaffVisibility}" Click="{x:Bind ViewModel.OpenConsole}" />
+                    <Button Content="My bookings" Visibility="{x:Bind ViewModel.CustomerVisibility}" Click="{x:Bind ViewModel.OpenBookings}" />
+                    <Button Content="Customer service" Visibility="{x:Bind ViewModel.CustomerVisibility}" Click="{x:Bind ViewModel.OpenSupport}" />
+                    <Button Content="Account" Click="{x:Bind ViewModel.OpenAccount}" />
+                    <Button Content="Log out" Click="{x:Bind ViewModel.SignOut}" />
+                </StackPanel>
+            </StackPanel>
+        </Grid>
+    </Border>
+</UserControl>

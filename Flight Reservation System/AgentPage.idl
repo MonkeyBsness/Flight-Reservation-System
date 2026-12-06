@@ -1,0 +1,15 @@
+import "ViewModels.idl";
+
+namespace Flight_Reservation_System
+{
+    [default_interface]
+    runtimeclass AgentPage : Microsoft.UI.Xaml.Controls.Page
+    {
+        AgentPage();
+        AgentMessagesViewModel Messages{ get; };
+        AgentBookingsViewModel Bookings{ get; };
+        AgentCustomersViewModel Customers{ get; };
+        AgentScheduleViewModel Schedule{ get; };
+        Microsoft.UI.Xaml.Visibility AdminLinkVisibility{ get; };
+    }
+}

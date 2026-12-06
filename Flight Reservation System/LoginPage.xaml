@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Page
+    x:Class="Flight_Reservation_System.LoginPage"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:local="using:Flight_Reservation_System"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    mc:Ignorable="d">
+    <ScrollViewer>
+        <StackPanel MaxWidth="1150" Padding="24" Spacing="16">
+            <local:AccountBar />
+            <TextBlock Text="{x:Bind ViewModel.Notice}" Style="{StaticResource BodyStrongTextBlockStyle}" TextWrapping="Wrap" />
+            <Grid ColumnSpacing="16">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="*" />
+                </Grid.ColumnDefinitions>
+
+                <Border Style="{StaticResource SectionStyle}" VerticalAlignment="Top">
+                    <StackPanel Spacing="12">
+                        <TextBlock Text="Sign in" Style="{StaticResource SectionHeaderStyle}" />
+                        <TextBox Header="Username" Text="{x:Bind ViewModel.Username, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
+                        <PasswordBox Header="Password" Password="{x:Bind ViewModel.Password, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
+                        <Button Content="Sign in" Style="{StaticResource AccentButtonStyle}" Click="{x:Bind ViewModel.SignIn}" />
+                        <TextBlock Text="{x:Bind ViewModel.SignInError, Mode=OneWay}" Style="{StaticResource ErrorTextStyle}" />
+                        <TextBlock Style="{StaticResource HintTextStyle}"
+                                   Text="Customers, flight agents and administrators all sign in here. Demo accounts: alice / alice123 (customer), agent / agent123, admin / admin123." />
+                    </StackPanel>
+                </Border>
+
+                <Border Grid.Column="1" Style="{StaticResource SectionStyle}">
+                    <StackPanel Spacing="12">
+                        <TextBlock Text="Create an account" Style="{StaticResource SectionHeaderStyle}" />
+                        <TextBox Header="Username" Text="{x:Bind ViewModel.RegUsername, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
+                        <Grid ColumnSpacing="8">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="*" />
+                            </Grid.ColumnDefinitions>
+                            <PasswordBox Header="Password (6+ characters)" Password="{x:Bind ViewModel.RegPassword, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
+                            <PasswordBox Grid.Column="1" Header="Confirm password" Password="{x:Bind ViewModel.RegConfirm, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
+                        </Grid>
+                        <TextBlock Text="Your passenger details (required)" Style="{StaticResource BodyStrongTextBlockStyle}" />
+                        <Grid ColumnSpacing="8" RowSpacing="8">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="*" />
+                            </Grid.ColumnDefinitions>
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="Auto" />
+                                <RowDefinition Height="Auto" />
+                            </Grid.RowDefinitions>
+                            <TextBox Header="First name" Text="{x:Bind ViewModel.FirstName, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
+                            <TextBox Grid.Column="1" Header="Last name" Text="{x:Bind ViewModel.LastName, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
+                            <TextBox Grid.Row="1" Header="Email" Text="{x:Bind ViewModel.Email, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
+                            <TextBox Grid.Row="1" Grid.Column="1" Header="Phone (optional)" Text="{x:Bind ViewModel.Phone, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
+                        </Grid>
+                        <Button Content="Create account" Style="{StaticResource AccentButtonStyle}" Click="{x:Bind ViewModel.CreateAccount}" />
+                        <TextBlock Text="{x:Bind ViewModel.RegisterError, Mode=OneWay}" Style="{StaticResource ErrorTextStyle}" />
+                    </StackPanel>
+                </Border>
+            </Grid>
+        </StackPanel>
+    </ScrollViewer>
+</Page>

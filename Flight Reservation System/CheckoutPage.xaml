@@ -1,0 +1,93 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Page
+    x:Class="Flight_Reservation_System.CheckoutPage"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:local="using:Flight_Reservation_System"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    mc:Ignorable="d">
+    <ScrollViewer>
+        <StackPanel MaxWidth="1150" Padding="24" Spacing="16">
+            <local:AccountBar />
+
+            <Border Style="{StaticResource SectionStyle}">
+                <StackPanel Spacing="8">
+                    <TextBlock Text="Your flight" Style="{StaticResource SectionHeaderStyle}" />
+                    <TextBlock Text="{x:Bind ViewModel.FlightText}" TextWrapping="Wrap" />
+                    <TextBlock Text="{x:Bind ViewModel.PriceText}" Style="{StaticResource BodyStrongTextBlockStyle}" />
+                    <HyperlinkButton Content="Choose a different flight" Click="{x:Bind ViewModel.BackToResults}" Padding="0" />
+                </StackPanel>
+            </Border>
+
+            <Border Style="{StaticResource SectionStyle}">
+                <StackPanel Spacing="12">
+                    <TextBlock Text="Passengers" Style="{StaticResource SectionHeaderStyle}" />
+                    <TextBlock Text="{x:Bind ViewModel.FrequentHint}" Style="{StaticResource HintTextStyle}" />
+                    <ItemsControl ItemsSource="{x:Bind ViewModel.Passengers}">
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate x:DataType="local:PassengerSlot">
+                                <Border BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}" BorderThickness="1"
+                                        CornerRadius="4" Padding="12" Margin="0,0,0,12">
+                                    <StackPanel Spacing="8">
+                                        <TextBlock Text="{x:Bind Title}" Style="{StaticResource BodyStrongTextBlockStyle}" />
+                                        <RadioButtons Header="Frequent passengers" MaxColumns="6"
+                                                      ItemsSource="{x:Bind Options}"
+                                                      SelectedIndex="{x:Bind SelectedOption, Mode=TwoWay}" />
+                                        <StackPanel Spacing="8" Visibility="{x:Bind FormVisibility, Mode=OneWay}">
+                                            <Grid ColumnSpacing="8">
+                                                <Grid.ColumnDefinitions>
+                                                    <ColumnDefinition Width="*" />
+                                                    <ColumnDefinition Width="*" />
+                                                    <ColumnDefinition Width="*" />
+                                                    <ColumnDefinition Width="*" />
+                                                </Grid.ColumnDefinitions>
+                                                <TextBox Header="First name" Text="{x:Bind FirstName, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
+                                                <TextBox Grid.Column="1" Header="Last name" Text="{x:Bind LastName, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
+                                                <TextBox Grid.Column="2" Header="Email (optional)" Text="{x:Bind Email, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
+                                                <TextBox Grid.Column="3" Header="Phone (optional)" Text="{x:Bind Phone, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
+                                            </Grid>
+                                            <CheckBox Content="Save as frequent passenger" Visibility="{x:Bind SaveVisibility}"
+                                                      IsChecked="{x:Bind SaveAsFrequent, Mode=TwoWay}" />
+                                        </StackPanel>
+                                    </StackPanel>
+                                </Border>
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                </StackPanel>
+            </Border>
+
+            <Border Style="{StaticResource SectionStyle}">
+                <StackPanel Spacing="12">
+                    <TextBlock Text="Payment" Style="{StaticResource SectionHeaderStyle}" />
+                    <RadioButtons SelectedIndex="{x:Bind ViewModel.PaymentMethodIndex, Mode=TwoWay}" MaxColumns="2">
+                        <x:String>Credit card</x:String>
+                        <x:String>Debit card</x:String>
+                    </RadioButtons>
+                    <Grid ColumnSpacing="8">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="2*" />
+                            <ColumnDefinition Width="2*" />
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="*" />
+                        </Grid.ColumnDefinitions>
+                        <TextBox Header="Name on card" Text="{x:Bind ViewModel.CardHolder, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
+                        <TextBox Grid.Column="1" Header="Card number" PlaceholderText="4111 1111 1111 1111"
+                                 Text="{x:Bind ViewModel.CardNumber, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
+                        <TextBox Grid.Column="2" Header="Expiry (MM/YY)" PlaceholderText="12/29"
+                                 Text="{x:Bind ViewModel.Expiry, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
+                        <PasswordBox Grid.Column="3" Header="CVV" MaxLength="4"
+                                     Password="{x:Bind ViewModel.Cvv, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
+                    </Grid>
+                    <TextBlock Style="{StaticResource HintTextStyle}"
+                               Text="Simulated payment, no real charge is made. Test cards: 4111 1111 1111 1111 (approved), 4000 0000 0000 0002 (declined)." />
+                </StackPanel>
+            </Border>
+
+            <TextBlock Text="{x:Bind ViewModel.ErrorMessage, Mode=OneWay}" Style="{StaticResource ErrorTextStyle}" />
+            <Button Content="Confirm and pay" Style="{StaticResource AccentButtonStyle}" HorizontalAlignment="Right"
+                    IsEnabled="{x:Bind ViewModel.CanConfirm, Mode=OneWay}" Click="{x:Bind ViewModel.Confirm}" />
+        </StackPanel>
+    </ScrollViewer>
+</Page>

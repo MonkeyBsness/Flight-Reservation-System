@@ -1,0 +1,11 @@
+import "ViewModels.idl";
+
+namespace Flight_Reservation_System
+{
+    [default_interface]
+    runtimeclass AccountPage : Microsoft.UI.Xaml.Controls.Page
+    {
+        AccountPage();
+        AccountViewModel ViewModel{ get; };
+    }
+}
